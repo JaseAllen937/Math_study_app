@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day 1: Substitution and the FTC (diagnostic) · Calc2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#66665f;--card:#fff;--bd:#dcdcd2;--ac:#1d4ed8;--ok:#15803d;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#15161a;--fg:#ececE6;--mut:#9a9a92;--card:#1e2026;--bd:#33353d;--ac:#7aa2ff;--ok:#4ade80}}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Times New Roman",serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:2rem;margin:.2em 0;line-height:1.2}h2{font-size:1.25rem;margin:1.8em 0 .5em}h3{font-size:1.05rem;margin:1.4em 0 .3em}
+p,li{max-width:68ch}.mut{color:var(--mut)}
+a{color:var(--ac)}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.key{background:var(--card);border-left:3px solid var(--ac);padding:8px 12px;margin:8px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto}
+.key div{white-space:pre-wrap;margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+td:nth-child(2){white-space:nowrap}
+.exam{background:var(--card);border:1px dashed var(--ac);padding:8px 12px;border-radius:8px;margin:10px 0}
+button{font:inherit;background:none;border:1px solid var(--bd);color:var(--mut);border-radius:6px;padding:3px 10px;cursor:pointer}
+/* index */
+a.day{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:10px 0;padding:12px 14px}
+a.day:hover{border-color:var(--ac)}
+a.day b{display:block}a.day .row{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:.9rem;margin-top:2px}
+a.day .bar{height:6px;margin:8px 0 0}
+/* day page */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0px)}
+.top div{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.95rem}
+.top a{text-decoration:none;font-weight:bold}
+.ex{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin:12px 0}
+.ex ol{padding-left:22px;margin:6px 0}.ex .res{margin-top:6px}
+ol.pr{padding-left:30px}ol.pr li{margin:14px 0}
+ol.pr label{cursor:pointer;display:block}
+ol.pr input{margin-right:6px;transform:scale(1.15)}
+ol.pr li.done>label{color:var(--mut)}
+ol.pr details{margin-top:4px}ol.pr summary{cursor:pointer;color:var(--ac);font-size:.9rem}
+.ans{padding:6px 0 2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;padding-top:14px;border-top:1px solid var(--bd)}
+.nav a{text-decoration:none}
+.katex{font-size:1.05em}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+</style>
+</head>
+<body>
+
+<div class="top"><div><a href="index.html">← All days</a><span class="mut">Day 1 of 14 · <span id="pc">0/50</span></span></div></div>
+<main>
+<h1>Day 1: Substitution and the FTC (diagnostic)</h1>
+<p class="mut">Read: Stewart 4.3–4.5, 5.1–5.3 review</p>
+<div class="bar"><i id="pb"></i></div>
+<h2>Goals</h2><ul><li>Spot the inner function and its derivative, and finish a u-substitution cleanly.</li><li>Change the limits on definite substitutions instead of switching back to x.</li><li>Differentiate integrals with variable limits (FTC1 plus the chain rule).</li></ul>
+<h2>Today’s plan</h2><table><tr><th>Block</th><th>Time</th><th>What to do</th></tr><tr><td>Warm up</td><td>10 min</td><td>Skim the key formulas below. No review yet on Day 1.</td></tr><tr><td>Learn</td><td>60–90 min</td><td>Read Stewart 4.3–4.5, 5.1–5.3 review. This is a diagnostic. If the warm-ups are slow, spend extra time here: every Calc 2 technique sits on top of substitution.</td></tr><tr><td>Worked examples</td><td>20 min</td><td>Read each one, then cover the steps and redo it on paper.</td></tr><tr><td>Warm-up set</td><td>20 min</td><td>Problems 1–15. If the first five are easy, skip ahead to Core.</td></tr><tr><td>Core set</td><td>60 min</td><td>Problems 16–35. Everyone does these. Paper first, then open the answer.</td></tr><tr><td>Challenge set</td><td>30+ min</td><td>Problems 36–50. Aim for at least five; save the rest for extra reps before the exam.</td></tr><tr><td>Group</td><td>10 min</td><td>Trade your two hardest problems and write full solutions for each other.</td></tr></table>
+<p class="mut">This is a guide, not a schedule. Move blocks around to fit your day.</p>
+<h2>Key formulas</h2><div class="key"><div>• ∫ f(g(x))g′(x)dx = ∫ f(u)du</div><div>• FTC1: d/dx ∫ₐˣ f(t)dt = f(x)</div><div>• With a variable limit: d/dx ∫ₐ^g(x) f(t)dt = f(g(x))·g′(x)</div><div>• FTC2: ∫ₐᵇ f = F(b) − F(a)</div><div>• Definite substitution: change the limits too</div><div>• ∫ tan x dx = −ln|cos x|, ∫ sec x dx = ln|sec x + tan x|</div></div>
+<h2>Worked examples</h2>
+<div class="ex"><b>$\displaystyle\int x^2\sqrt{x^3+1}\,dx$</b><ol><li>Let $u = x^3+1$, so $du = 3x^2\,dx$ and $x^2\,dx = \tfrac13\,du$.</li><li>The integral becomes $\tfrac13\int u^{1/2}\,du = \tfrac13\cdot\tfrac23 u^{3/2} + C$.</li><li>Substitute back: $\tfrac29 (x^3+1)^{3/2} + C$.</li></ol><div class="res"><b>Answer:</b> $\tfrac29 (x^3+1)^{3/2} + C$</div></div>
+<div class="ex"><b>$\displaystyle\int_0^{\pi/4} \tan x\sec^2 x\,dx$</b><ol><li>Let $u = \tan x$, so $du = \sec^2 x\,dx$.</li><li>Change limits: $x=0 \Rightarrow u=0$ and $x=\pi/4 \Rightarrow u=1$.</li><li>$\int_0^1 u\,du = \tfrac12 u^2\big|_0^1 = \tfrac12$. No need to go back to $x$.</li></ol><div class="res"><b>Answer:</b> $\tfrac12$</div></div>
+<div class="ex"><b>$\displaystyle\frac{d}{dx}\int_x^{x^3}\cos t\,dt$</b><ol><li>Split at a constant: $\int_x^{x^3} = \int_0^{x^3} - \int_0^{x}$.</li><li>FTC1 with the chain rule on the first piece: $\cos(x^3)\cdot 3x^2$.</li><li>The second piece gives $\cos x$.</li></ol><div class="res"><b>Answer:</b> $3x^2\cos(x^3) - \cos x$</div></div>
+<h2>Common mistakes</h2><ul><li>Forgetting to change the limits, or changing them and then also substituting back to x.</li><li>Dropping the constant from du: if du = 2x dx, then x dx = du/2.</li><li>Using FTC1 without the chain rule when the upper limit is a function of x.</li></ul>
+<h2>Practice: 50 problems</h2>
+<p>Do each problem on paper first, then open the answer. Tick it only if you got it right without help. No calculator.</p>
+<h3>Warm-up (1–15)</h3><ol class="pr" start="1">
+<li><label><input type="checkbox" data-id="1">$\displaystyle\int x \cos{\left(x^{2} \right)}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\sin{\left(x^{2} \right)}}{2} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="2">$\displaystyle\int 2 x \left(x^{2} + 1\right)^{5}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\left(x^{2} + 1\right)^{6}}{6} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="3">$\displaystyle\int \cos{\left(3 x \right)}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\sin{\left(3 x \right)}}{3} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="4">$\displaystyle\int e^{5 x}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{e^{5 x}}{5} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="5">$\displaystyle\int \frac{1}{2 x + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\ln{\left(\left|{2 x + 1}\right| \right)}}{2} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="6">$\displaystyle\int \sqrt{3 x + 2}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{2 \left(3 x + 2\right)^{\frac{3}{2}}}{9} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="7">$\displaystyle\int x^{2} e^{x^{3}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{e^{x^{3}}}{3} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="8">$\displaystyle\int \sin x \cos^{4} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{\cos^{5} x}{5} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="9">$\displaystyle\int \frac{\ln x}{x}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\left(\ln x\right)^{2}}{2} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="10">$\displaystyle\int \tan^{3} x \sec^{2} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\tan^{4} x}{4} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="11">$\displaystyle\int \frac{x}{\sqrt{x^{2} + 4}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \sqrt{x^{2} + 4} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="12">$\displaystyle\int \frac{e^{x}}{e^{x} + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \ln{\left(e^{x} + 1 \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="13">$\displaystyle\int \frac{\cos x}{\sin^{2} x}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{1}{\sin x} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="14">$\displaystyle\int \frac{1}{x \ln x}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \ln{\left(\left|{\ln x}\right| \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="15">$\displaystyle\int \frac{x + 1}{x^{2} + 2 x + 5}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\ln{\left(x^{2} + 2 x + 5 \right)}}{2} + C$</div></details></li>
+</ol>
+<h3>Core (16–35)</h3><ol class="pr" start="16">
+<li><label><input type="checkbox" data-id="16">$\displaystyle\int \tan x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \ln{\left(\left|{\cos x}\right| \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="17">$\displaystyle\int \frac{e^{\sqrt{x}}}{\sqrt{x}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle 2 e^{\sqrt{x}} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="18">$\displaystyle\int \frac{\sin{\left(\sqrt{x} \right)}}{\sqrt{x}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - 2 \cos{\left(\sqrt{x} \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="19">$\displaystyle\int x \sqrt{x + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{2 \left(x + 1\right)^{\frac{5}{2}}}{5} - \frac{2 \left(x + 1\right)^{\frac{3}{2}}}{3} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="20">$\displaystyle\int x^{3} \sqrt{x^{2} + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\left(x^{2} + 1\right)^{\frac{5}{2}}}{5} - \frac{\left(x^{2} + 1\right)^{\frac{3}{2}}}{3} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="21">$\displaystyle\int \frac{1}{9 x^{2} + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\arctan{\left(3 x \right)}}{3} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="22">$\displaystyle\int \frac{1}{\sqrt{1 - 4 x^{2}}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\arcsin{\left(2 x \right)}}{2} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="23">$\displaystyle\int \frac{e^{x}}{e^{2 x} + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \arctan{\left(e^{x} \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="24">$\displaystyle\int \cot x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \ln{\left(\left|{\sin x}\right| \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="25">$\displaystyle\int \frac{\sin{\left(2 x \right)}}{\cos^{2} x + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \ln{\left(\cos^{2} x + 1 \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="26">$\displaystyle\int_{0}^{1} \frac{x}{x^{2} + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\ln 2}{2}$</div></details></li>
+<li><label><input type="checkbox" data-id="27">$\displaystyle\int_{0}^{1} x \sqrt{1 - x^{2}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{1}{3}$</div></details></li>
+<li><label><input type="checkbox" data-id="28">$\displaystyle\int_{0}^{\frac{\pi}{2}} \sin^{2} x \cos x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{1}{3}$</div></details></li>
+<li><label><input type="checkbox" data-id="29">$\displaystyle\int_{1}^{2} \frac{e^{\frac{1}{x}}}{x^{2}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle e - e^{\frac{1}{2}}$</div></details></li>
+<li><label><input type="checkbox" data-id="30">$\displaystyle\int_{1}^{e} \frac{\left(\ln x\right)^{2}}{x}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{1}{3}$</div></details></li>
+<li><label><input type="checkbox" data-id="31">$\displaystyle\int_{0}^{\frac{\pi}{2}} \sin^{3} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{2}{3}$</div></details></li>
+<li><label><input type="checkbox" data-id="32">$\displaystyle\int_{0}^{1} x e^{- x^{2}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{1}{2} - \frac{1}{2 e}$</div></details></li>
+<li><label><input type="checkbox" data-id="33">$\displaystyle\frac{d}{dx}\int_1^{x^2}\sin(t^2)\,dt$</label><details><summary>Answer</summary><div class="ans">$2x\sin(x^4)$</div></details></li>
+<li><label><input type="checkbox" data-id="34">$\displaystyle\frac{d}{dx}\int_x^{3} e^{t^2}\,dt$</label><details><summary>Answer</summary><div class="ans">$-e^{x^2}$</div></details></li>
+<li><label><input type="checkbox" data-id="35">$\displaystyle\frac{d}{dx}\int_x^{x^2}\frac{1}{t}\,dt$ for $x&gt;0$</label><details><summary>Answer</summary><div class="ans">$\dfrac{2x}{x^2} - \dfrac1x = \dfrac1x$</div></details></li>
+</ol>
+<h3>Challenge (36–50)</h3><ol class="pr" start="36">
+<li><label><input type="checkbox" data-id="36">$\displaystyle\int \frac{x}{x^{4} + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\arctan{\left(x^{2} \right)}}{2} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="37">$\displaystyle\int \frac{1}{\sqrt{x} \left(\sqrt{x} + 1\right)}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle 2 \ln{\left(\sqrt{x} + 1 \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="38">$\displaystyle\int x^{5} \sqrt{x^{3} + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{2 \left(x^{3} + 1\right)^{\frac{5}{2}}}{15} - \frac{2 \left(x^{3} + 1\right)^{\frac{3}{2}}}{9} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="39">$\displaystyle\int \sec x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \ln{\left(\left|{\tan x + \sec x}\right| \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="40">$\displaystyle\int \frac{1}{e^{x} + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle x - \ln{\left(e^{x} + 1 \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="41">$\displaystyle\int e^{\sin x} \cos x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle e^{\sin x} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="42">$\displaystyle\int \frac{2 x + 3}{x^{2} + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \ln{\left(x^{2} + 1 \right)} + 3 \arctan x + C$</div></details></li>
+<li><label><input type="checkbox" data-id="43">$\displaystyle\int \frac{1}{x^{2} + 4 x + 13}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\arctan{\left(\frac{x}{3} + \frac{2}{3} \right)}}{3} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="44">$\displaystyle\int_{0}^{3} \frac{x}{\sqrt{x + 1}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{8}{3}$</div></details></li>
+<li><label><input type="checkbox" data-id="45">$\displaystyle\int_{0}^{\pi} \frac{\sin x}{\cos^{2} x + 1}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\pi}{2}$</div></details></li>
+<li><label><input type="checkbox" data-id="46">$\displaystyle\int_{e}^{e^{4}} \frac{1}{x \sqrt{\ln x}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle 2$</div></details></li>
+<li><label><input type="checkbox" data-id="47">If $\int_0^3 f(x)\,dx = 7$, find $\int_0^1 f(3x)\,dx$.</label><details><summary>Answer</summary><div class="ans">$\tfrac73$ (let $u = 3x$)</div></details></li>
+<li><label><input type="checkbox" data-id="48">Find $F'(x)$ if $F(x) = \displaystyle\int_0^{\sin x}\sqrt{1+t^2}\,dt$.</label><details><summary>Answer</summary><div class="ans">$\cos x\,\sqrt{1+\sin^2 x}$</div></details></li>
+<li><label><input type="checkbox" data-id="49">Use symmetry: $\displaystyle\int_{-2}^{2} x^3\cos x\,dx$</label><details><summary>Answer</summary><div class="ans">$0$ (odd integrand on a symmetric interval)</div></details></li>
+<li><label><input type="checkbox" data-id="50">$\displaystyle\int \tan x \sec^{3} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\sec^{3} x}{3} + C$</div></details></li>
+</ol>
+<div class="nav"><span></span><a href="index.html">All days</a><a href="day-02.html">Day 2 →</a></div>
+<p style="margin-top:24px"><button id="rs">Reset this day’s checkmarks</button></p>
+</main>
+
+<script>
+(function(){
+var K="calc2-d1",st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+var boxes=document.querySelectorAll("ol.pr input[type=checkbox]");
+function upd(){var c=0;boxes.forEach(function(b){var on=!!st[b.dataset.id];b.checked=on;b.closest("li").classList.toggle("done",on);if(on)c++});
+document.getElementById("pc").textContent=c+"/50";document.getElementById("pb").style.width=(2*c)+"%";}
+boxes.forEach(function(b){b.addEventListener("change",function(){if(b.checked)st[b.dataset.id]=1;else delete st[b.dataset.id];save();upd()})});
+document.getElementById("rs").onclick=function(){if(confirm("Clear your checkmarks for this day?")){st={};save();upd()}};
+upd();
+})();
+</script>
+
+</body>
+</html>

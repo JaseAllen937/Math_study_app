@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calc2</title>
+
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#66665f;--card:#fff;--bd:#dcdcd2;--ac:#1d4ed8;--ok:#15803d;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#15161a;--fg:#ececE6;--mut:#9a9a92;--card:#1e2026;--bd:#33353d;--ac:#7aa2ff;--ok:#4ade80}}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Times New Roman",serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:2rem;margin:.2em 0;line-height:1.2}h2{font-size:1.25rem;margin:1.8em 0 .5em}h3{font-size:1.05rem;margin:1.4em 0 .3em}
+p,li{max-width:68ch}.mut{color:var(--mut)}
+a{color:var(--ac)}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.key{background:var(--card);border-left:3px solid var(--ac);padding:8px 12px;margin:8px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto}
+.key div{white-space:pre-wrap;margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+td:nth-child(2){white-space:nowrap}
+.exam{background:var(--card);border:1px dashed var(--ac);padding:8px 12px;border-radius:8px;margin:10px 0}
+button{font:inherit;background:none;border:1px solid var(--bd);color:var(--mut);border-radius:6px;padding:3px 10px;cursor:pointer}
+/* index */
+a.day{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:10px 0;padding:12px 14px}
+a.day:hover{border-color:var(--ac)}
+a.day b{display:block}a.day .row{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:.9rem;margin-top:2px}
+a.day .bar{height:6px;margin:8px 0 0}
+/* day page */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0px)}
+.top div{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.95rem}
+.top a{text-decoration:none;font-weight:bold}
+.ex{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin:12px 0}
+.ex ol{padding-left:22px;margin:6px 0}.ex .res{margin-top:6px}
+ol.pr{padding-left:30px}ol.pr li{margin:14px 0}
+ol.pr label{cursor:pointer;display:block}
+ol.pr input{margin-right:6px;transform:scale(1.15)}
+ol.pr li.done>label{color:var(--mut)}
+ol.pr details{margin-top:4px}ol.pr summary{cursor:pointer;color:var(--ac);font-size:.9rem}
+.ans{padding:6px 0 2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;padding-top:14px;border-top:1px solid var(--bd)}
+.nav a{text-decoration:none}
+.katex{font-size:1.05em}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+</style>
+</head>
+<body>
+
+<main>
+<h1>Calc2</h1>
+<p class="mut">A compressed, college-style Calculus II course in 14 days: integration techniques, applications, differential equations, sequences and series, Taylor series, parametric and polar. Share this link with your study group. Checkmarks are saved in your own browser.</p>
+<div class="bar"><i id="pb"></i></div><p id="pt" class="mut"></p>
+<h2>How to run this</h2><table><tr><th>Block</th><th>Time</th><th>What to do</th></tr><tr><td>Learn</td><td>60–90 min</td><td>Open the day below. Read the listed sections or watch the lecture, then go through the worked examples. Copy every key result by hand.</td></tr><tr><td>Practice</td><td>90–120 min</td><td>Each day has 50 problems: Warm-up (1–15), Core (16–35), Challenge (36–50). Everyone does Core. Do warm-ups if you’re shaky and challenge problems if you have time. Paper first, then open the answer.</td></tr><tr><td>Review</td><td>20 min</td><td>Redo yesterday’s misses cold. Anything missed twice goes in a “weak list.”</td></tr></table>
+<p>That is about 3.5–4 hours a day. It is the normal workload of a full-semester course packed into 14 days, so expect it to be hard. Rules: no calculator or solver on the problem sets, show every step, and explain any problem you miss to a friend before moving on. Don’t skip days; series (Days 8–12) is where most people stall.</p>
+<p><b>Free materials:</b> Paul’s Online Math Notes (Calculus II), OpenStax Calculus Vol. 2, Professor Leonard’s Calc 2 lectures on YouTube, MIT OCW 18.01SC. Section numbers follow Stewart, 8th ed.</p>
+<p><b>Group tip:</b> each day, trade the two problems you found hardest and write full solutions to each other’s picks.</p>
+<h2>Daily plan</h2>
+<a class="day" href="day-01.html"><b>Day 1: Substitution and the FTC (diagnostic)</b><span class="row"><span>Stewart 4.3–4.5, 5.1–5.3 review</span><span data-c="1">0/50</span></span><div class="bar"><i data-b="1"></i></div></a>
+<a class="day" href="day-02.html"><b>Day 2: Integration by parts</b><span class="row"><span>Stewart 7.1</span><span data-c="2">0/50</span></span><div class="bar"><i data-b="2"></i></div></a>
+<a class="day" href="day-03.html"><b>Day 3: Trig integrals and trig substitution</b><span class="row"><span>Stewart 7.2–7.3</span><span data-c="3">0/50</span></span><div class="bar"><i data-b="3"></i></div></a>
+<a class="day" href="day-04.html"><b>Day 4: Partial fractions and integration strategy</b><span class="row"><span>Stewart 7.4–7.5</span><span data-c="4">0/50</span></span><div class="bar"><i data-b="4"></i></div></a>
+<a class="day" href="day-05.html"><b>Day 5: Improper integrals and numerical integration</b><span class="row"><span>Stewart 7.7–7.8</span><span data-c="5">0/50</span></span><div class="bar"><i data-b="5"></i></div></a>
+<a class="day" href="day-06.html"><b>Day 6: Areas and volumes</b><span class="row"><span>Stewart 6.1–6.3</span><span data-c="6">0/50</span></span><div class="bar"><i data-b="6"></i></div></a>
+<a class="day" href="day-07.html"><b>Day 7: Arc length, surface area, work, averages, separable DEs</b><span class="row"><span>Stewart 8.1–8.2, 6.4–6.5, 9.3</span><span data-c="7">0/50</span></span><div class="bar"><i data-b="7"></i></div></a>
+<a class="day" href="day-08.html"><b>Day 8: Sequences</b><span class="row"><span>Stewart 11.1</span><span data-c="8">0/50</span></span><div class="bar"><i data-b="8"></i></div></a>
+<a class="day" href="day-09.html"><b>Day 9: Series: geometric, telescoping, divergence, integral test</b><span class="row"><span>Stewart 11.2–11.3</span><span data-c="9">0/50</span></span><div class="bar"><i data-b="9"></i></div></a>
+<a class="day" href="day-10.html"><b>Day 10: Convergence tests</b><span class="row"><span>Stewart 11.4–11.7</span><span data-c="10">0/50</span></span><div class="bar"><i data-b="10"></i></div></a>
+<a class="day" href="day-11.html"><b>Day 11: Power series</b><span class="row"><span>Stewart 11.8–11.9</span><span data-c="11">0/50</span></span><div class="bar"><i data-b="11"></i></div></a>
+<a class="day" href="day-12.html"><b>Day 12: Taylor and Maclaurin series</b><span class="row"><span>Stewart 11.10–11.11</span><span data-c="12">0/50</span></span><div class="bar"><i data-b="12"></i></div></a>
+<a class="day" href="day-13.html"><b>Day 13: Parametric curves and polar coordinates</b><span class="row"><span>Stewart 10.1–10.4</span><span data-c="13">0/50</span></span><div class="bar"><i data-b="13"></i></div></a>
+<a class="day" href="day-14.html"><b>Day 14: Comprehensive final</b><span class="row"><span>Review Days 1–13</span><span data-c="14">0/50</span></span><div class="bar"><i data-b="14"></i></div></a>
+<p class="mut">Not covered: hyperbolic functions and first-order linear differential equations. Add them from Stewart 7.1 exercises and 9.5 if your syllabus includes them.</p>
+<p><button id="rs">Reset all my progress</button></p>
+</main>
+<script>
+(function(){
+function get(i){try{return JSON.parse(localStorage.getItem("calc2-d"+i)||"{}")}catch(e){return {}}}
+function upd(){var tot=0;for(var i=1;i<=14;i++){var c=Object.keys(get(i)).length;tot+=c;
+document.querySelector('[data-c="'+i+'"]').textContent=c+"/50";document.querySelector('[data-b="'+i+'"]').style.width=(2*c)+"%";}
+document.getElementById("pb").style.width=(100*tot/700)+"%";document.getElementById("pt").textContent=tot+" of 700 problems solved";}
+document.getElementById("rs").onclick=function(){if(confirm("Clear all your checkmarks for every day?")){for(var i=1;i<=14;i++){try{localStorage.removeItem("calc2-d"+i)}catch(e){}}upd()}};
+window.addEventListener("pageshow",upd);upd();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day 3: Trig integrals and trig substitution · Calc2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#66665f;--card:#fff;--bd:#dcdcd2;--ac:#1d4ed8;--ok:#15803d;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#15161a;--fg:#ececE6;--mut:#9a9a92;--card:#1e2026;--bd:#33353d;--ac:#7aa2ff;--ok:#4ade80}}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,"Times New Roman",serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:2rem;margin:.2em 0;line-height:1.2}h2{font-size:1.25rem;margin:1.8em 0 .5em}h3{font-size:1.05rem;margin:1.4em 0 .3em}
+p,li{max-width:68ch}.mut{color:var(--mut)}
+a{color:var(--ac)}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.key{background:var(--card);border-left:3px solid var(--ac);padding:8px 12px;margin:8px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto}
+.key div{white-space:pre-wrap;margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+td:nth-child(2){white-space:nowrap}
+.exam{background:var(--card);border:1px dashed var(--ac);padding:8px 12px;border-radius:8px;margin:10px 0}
+button{font:inherit;background:none;border:1px solid var(--bd);color:var(--mut);border-radius:6px;padding:3px 10px;cursor:pointer}
+/* index */
+a.day{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:10px 0;padding:12px 14px}
+a.day:hover{border-color:var(--ac)}
+a.day b{display:block}a.day .row{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:.9rem;margin-top:2px}
+a.day .bar{height:6px;margin:8px 0 0}
+/* day page */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0px)}
+.top div{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.95rem}
+.top a{text-decoration:none;font-weight:bold}
+.ex{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin:12px 0}
+.ex ol{padding-left:22px;margin:6px 0}.ex .res{margin-top:6px}
+ol.pr{padding-left:30px}ol.pr li{margin:14px 0}
+ol.pr label{cursor:pointer;display:block}
+ol.pr input{margin-right:6px;transform:scale(1.15)}
+ol.pr li.done>label{color:var(--mut)}
+ol.pr details{margin-top:4px}ol.pr summary{cursor:pointer;color:var(--ac);font-size:.9rem}
+.ans{padding:6px 0 2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;padding-top:14px;border-top:1px solid var(--bd)}
+.nav a{text-decoration:none}
+.katex{font-size:1.05em}
+.katex-display{overflow-x:auto;overflow-y:hidden}
+</style>
+</head>
+<body>
+
+<div class="top"><div><a href="index.html">← All days</a><span class="mut">Day 3 of 14 · <span id="pc">0/50</span></span></div></div>
+<main>
+<h1>Day 3: Trig integrals and trig substitution</h1>
+<p class="mut">Read: Stewart 7.2–7.3</p>
+<div class="bar"><i id="pb"></i></div>
+<h2>Goals</h2><ul><li>Integrate any sinᵐx cosⁿx and tanᵐx secⁿx using the right identity.</li><li>Choose the right trig substitution from the radical.</li><li>Convert back to x with a reference triangle.</li></ul>
+<h2>Today’s plan</h2><table><tr><th>Block</th><th>Time</th><th>What to do</th></tr><tr><td>Review</td><td>15 min</td><td>Redo yesterday’s misses cold. Anything missed twice goes on your weak list.</td></tr><tr><td>Learn</td><td>60–90 min</td><td>Read Stewart 7.2–7.3. Learn the decision rules (odd power, even power, sec/tan) and the three substitutions. Draw the triangle every time you go back to x.</td></tr><tr><td>Worked examples</td><td>20 min</td><td>Read each one, then cover the steps and redo it on paper.</td></tr><tr><td>Warm-up set</td><td>20 min</td><td>Problems 1–15. If the first five are easy, skip ahead to Core.</td></tr><tr><td>Core set</td><td>60 min</td><td>Problems 16–35. Everyone does these. Paper first, then open the answer.</td></tr><tr><td>Challenge set</td><td>30+ min</td><td>Problems 36–50. Aim for at least five; save the rest for extra reps before the exam.</td></tr><tr><td>Group</td><td>10 min</td><td>Trade your two hardest problems and write full solutions for each other.</td></tr></table>
+<p class="mut">This is a guide, not a schedule. Move blocks around to fit your day.</p>
+<h2>Key formulas</h2><div class="key"><div>• sin²x = (1−cos2x)/2, cos²x = (1+cos2x)/2</div><div>• Odd power of sin: save one sin, convert the rest with sin² = 1 − cos²</div><div>• Even sec power: save sec², convert rest with sec² = 1 + tan²; odd tan power: save sec·tan</div><div>• Products: sinA cosB = ½[sin(A−B) + sin(A+B)]</div><div>• √(a²−x²): x = a sinθ | √(a²+x²): x = a tanθ | √(x²−a²): x = a secθ</div><div>• Draw the reference triangle to go back to x</div></div>
+<h2>Worked examples</h2>
+<div class="ex"><b>$\displaystyle\int \cos^5 x\,dx$</b><ol><li>Odd power of cosine: save one $\cos x$ and write $\cos^4 x = (1-\sin^2 x)^2$.</li><li>Let $u = \sin x$, $du = \cos x\,dx$: $\int (1-u^2)^2\,du = \int (1 - 2u^2 + u^4)\,du$.</li><li>$= u - \tfrac23 u^3 + \tfrac15 u^5 + C$.</li></ol><div class="res"><b>Answer:</b> $\sin x - \tfrac23\sin^3 x + \tfrac15\sin^5 x + C$</div></div>
+<div class="ex"><b>$\displaystyle\int \frac{dx}{x^2\sqrt{x^2-9}}$ for $x&gt;3$</b><ol><li>$\sqrt{x^2-9}$ means $x = 3\sec\theta$, $dx = 3\sec\theta\tan\theta\,d\theta$, $\sqrt{x^2-9} = 3\tan\theta$.</li><li>Integral: $\int \frac{3\sec\theta\tan\theta}{9\sec^2\theta\cdot 3\tan\theta}\,d\theta = \tfrac19\int\cos\theta\,d\theta = \tfrac19\sin\theta$.</li><li>Triangle: hypotenuse $x$, adjacent $3$, opposite $\sqrt{x^2-9}$, so $\sin\theta = \sqrt{x^2-9}/x$.</li></ol><div class="res"><b>Answer:</b> $\dfrac{\sqrt{x^2-9}}{9x} + C$</div></div>
+<h2>Common mistakes</h2><ul><li>Using x = a sinθ for √(x² + a²). Match the sign pattern to the identity.</li><li>Leaving the answer in θ, or getting the triangle sides wrong when converting back.</li><li>Forgetting the ½ and the chain-rule factor in ∫cos²(kx) dx.</li></ul>
+<h2>Practice: 50 problems</h2>
+<p>Do each problem on paper first, then open the answer. Tick it only if you got it right without help. No calculator.</p>
+<h3>Warm-up (1–15)</h3><ol class="pr" start="1">
+<li><label><input type="checkbox" data-id="1">$\displaystyle\int \sin^{2} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{x}{2} - \frac{\sin{\left(2 x \right)}}{4} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="2">$\displaystyle\int \cos^{2} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{x}{2} + \frac{\sin{\left(2 x \right)}}{4} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="3">$\displaystyle\int \sin^{3} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\cos^{3} x}{3} - \cos x + C$</div></details></li>
+<li><label><input type="checkbox" data-id="4">$\displaystyle\int \cos^{3} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{\sin^{3} x}{3} + \sin x + C$</div></details></li>
+<li><label><input type="checkbox" data-id="5">$\displaystyle\int \sin^{2} x \cos x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\sin^{3} x}{3} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="6">$\displaystyle\int \tan^{2} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - x + \tan x + C$</div></details></li>
+<li><label><input type="checkbox" data-id="7">$\displaystyle\int \tan x \sec^{2} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\tan^{2} x}{2} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="8">$\displaystyle\int \sin x \cos^{2} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{\cos^{3} x}{3} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="9">$\displaystyle\int \frac{1}{\sqrt{9 - x^{2}}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \arcsin{\left(\frac{x}{3} \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="10">$\displaystyle\int \frac{1}{x^{2} + 4}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\arctan{\left(\frac{x}{2} \right)}}{2} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="11">$\displaystyle\int \sin^{2}{\left(3 x \right)}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{x}{2} - \frac{\sin{\left(6 x \right)}}{12} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="12">$\displaystyle\int \tan^{3} x \sec x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\sec^{3} x}{3} - \sec x + C$</div></details></li>
+<li><label><input type="checkbox" data-id="13">$\displaystyle\int \sin^{3} x \cos^{2} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\cos^{5} x}{5} - \frac{\cos^{3} x}{3} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="14">$\displaystyle\int \frac{x}{\sqrt{4 - x^{2}}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \sqrt{4 - x^{2}} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="15">$\displaystyle\int \tan^{3} x \sec^{2} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\tan^{4} x}{4} + C$</div></details></li>
+</ol>
+<h3>Core (16–35)</h3><ol class="pr" start="16">
+<li><label><input type="checkbox" data-id="16">$\displaystyle\int \sin^{2} x \cos^{3} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{\sin^{5} x}{5} + \frac{\sin^{3} x}{3} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="17">$\displaystyle\int \sec^{4} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\tan^{3} x}{3} + \tan x + C$</div></details></li>
+<li><label><input type="checkbox" data-id="18">$\displaystyle\int \sin^{4} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{3 x}{8} - \frac{\sin{\left(2 x \right)}}{4} + \frac{\sin{\left(4 x \right)}}{32} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="19">$\displaystyle\int \sin^{2} x \cos^{2} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{x}{8} - \frac{\sin{\left(4 x \right)}}{32} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="20">$\displaystyle\int \tan^{3} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \ln{\left(\left|{\cos x}\right| \right)} + \frac{\tan^{2} x}{2} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="21">$\displaystyle\int \sin^{5} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{\cos^{5} x}{5} + \frac{2 \cos^{3} x}{3} - \cos x + C$</div></details></li>
+<li><label><input type="checkbox" data-id="22">$\displaystyle\int \tan^{2} x \sec^{4} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\tan^{5} x}{5} + \frac{\tan^{3} x}{3} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="23">$\displaystyle\int \sin{\left(3 x \right)} \cos x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{\cos{\left(2 x \right)}}{4} - \frac{\cos{\left(4 x \right)}}{8} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="24">$\displaystyle\int \sin{\left(2 x \right)} \sin{\left(5 x \right)}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\sin{\left(3 x \right)}}{6} - \frac{\sin{\left(7 x \right)}}{14} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="25">$\displaystyle\int \frac{1}{x^{2} \sqrt{x^{2} + 4}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{\sqrt{x^{2} + 4}}{4 x} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="26">$\displaystyle\int \frac{\sqrt{x^2-1}}{x}\,dx$ for $x&gt;1$</label><details><summary>Answer</summary><div class="ans">$\sqrt{x^2-1} - \operatorname{arcsec} x + C$</div></details></li>
+<li><label><input type="checkbox" data-id="27">$\displaystyle\int \sqrt{9 - x^{2}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{x \sqrt{9 - x^{2}}}{2} + \frac{9 \arcsin{\left(\frac{x}{3} \right)}}{2} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="28">$\displaystyle\int \frac{x^{2}}{\sqrt{1 - x^{2}}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{x \sqrt{1 - x^{2}}}{2} + \frac{\arcsin x}{2} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="29">$\displaystyle\int \frac{1}{\left(x^{2} + 9\right)^{\frac{3}{2}}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{x}{9 \sqrt{x^{2} + 9}} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="30">$\displaystyle\int \frac{1}{\sqrt{x^{2} + 1}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \ln{\left(x + \sqrt{x^{2} + 1} \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="31">$\displaystyle\int \frac{x^{3}}{\sqrt{x^{2} + 1}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\left(x^{2} + 1\right)^{\frac{3}{2}}}{3} - \sqrt{x^{2} + 1} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="32">$\displaystyle\int \frac{1}{x^{2} \sqrt{9 - x^{2}}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{\sqrt{9 - x^{2}}}{9 x} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="33">$\displaystyle\int_{0}^{\pi} \sin^{2} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\pi}{2}$</div></details></li>
+<li><label><input type="checkbox" data-id="34">$\displaystyle\int_{0}^{\frac{\pi}{2}} \cos^{3} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{2}{3}$</div></details></li>
+<li><label><input type="checkbox" data-id="35">$\displaystyle\int_{0}^{2} \sqrt{4 - x^{2}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \pi$</div></details></li>
+</ol>
+<h3>Challenge (36–50)</h3><ol class="pr" start="36">
+<li><label><input type="checkbox" data-id="36">$\displaystyle\int \tan^{4} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle x + \frac{\tan^{3} x}{3} - \tan x + C$</div></details></li>
+<li><label><input type="checkbox" data-id="37">$\displaystyle\int \sec^{6} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\tan^{5} x}{5} + \frac{2 \tan^{3} x}{3} + \tan x + C$</div></details></li>
+<li><label><input type="checkbox" data-id="38">$\displaystyle\int \cos^{4} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{3 x}{8} + \frac{\sin{\left(2 x \right)}}{4} + \frac{\sin{\left(4 x \right)}}{32} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="39">$\displaystyle\int \frac{dx}{(x^2-1)^{3/2}}$ for $x&gt;1$</label><details><summary>Answer</summary><div class="ans">$-\dfrac{x}{\sqrt{x^2-1}} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="40">$\displaystyle\int x^{2} \sqrt{4 - x^{2}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{x \left(2 - x^{2}\right) \sqrt{4 - x^{2}}}{4} + 2 \arcsin{\left(\frac{x}{2} \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="41">$\displaystyle\int \frac{1}{\sqrt{x^{2} + 2 x + 5}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \ln{\left(x + \sqrt{x^{2} + 2 x + 5} + 1 \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="42">$\displaystyle\int \frac{\sqrt{1 - x^{2}}}{x^{2}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \arcsin x - \frac{\sqrt{1 - x^{2}}}{x} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="43">$\displaystyle\int \sqrt{1 - e^{2 x}} e^{x}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\sqrt{1 - e^{2 x}} e^{x}}{2} + \frac{\arcsin{\left(e^{x} \right)}}{2} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="44">$\displaystyle\int \frac{x}{\sqrt{- x^{2} - 2 x + 3}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \sqrt{- x^{2} - 2 x + 3} - \arcsin{\left(\frac{x}{2} + \frac{1}{2} \right)} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="45">$\displaystyle\int \sin^{3} x \cos^{3} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \frac{\sin^{6} x}{6} + \frac{\sin^{4} x}{4} + C$</div></details></li>
+<li><label><input type="checkbox" data-id="46">$\displaystyle\int_{0}^{\pi} \sin^{2} x \cos^{2} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\pi}{8}$</div></details></li>
+<li><label><input type="checkbox" data-id="47">$\displaystyle\int_{0}^{1} \frac{1}{\left(x^{2} + 1\right)^{2}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{1}{4} + \frac{\pi}{8}$</div></details></li>
+<li><label><input type="checkbox" data-id="48">$\displaystyle\int_{0}^{\frac{1}{2}} \sqrt{1 - x^{2}}\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle \frac{\sqrt{3}}{8} + \frac{\pi}{12}$</div></details></li>
+<li><label><input type="checkbox" data-id="49">Use $x = a\sin\theta$ to find the area of the ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$.</label><details><summary>Answer</summary><div class="ans">$\pi ab$</div></details></li>
+<li><label><input type="checkbox" data-id="50">$\displaystyle\int \tan^{5} x\,dx$</label><details><summary>Answer</summary><div class="ans">$\displaystyle - \ln{\left(\left|{\cos x}\right| \right)} + \frac{\tan^{4} x}{4} - \frac{\tan^{2} x}{2} + C$</div></details></li>
+</ol>
+<div class="nav"><a href="day-02.html">← Day 2</a><a href="index.html">All days</a><a href="day-04.html">Day 4 →</a></div>
+<p style="margin-top:24px"><button id="rs">Reset this day’s checkmarks</button></p>
+</main>
+
+<script>
+(function(){
+var K="calc2-d3",st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+var boxes=document.querySelectorAll("ol.pr input[type=checkbox]");
+function upd(){var c=0;boxes.forEach(function(b){var on=!!st[b.dataset.id];b.checked=on;b.closest("li").classList.toggle("done",on);if(on)c++});
+document.getElementById("pc").textContent=c+"/50";document.getElementById("pb").style.width=(2*c)+"%";}
+boxes.forEach(function(b){b.addEventListener("change",function(){if(b.checked)st[b.dataset.id]=1;else delete st[b.dataset.id];save();upd()})});
+document.getElementById("rs").onclick=function(){if(confirm("Clear your checkmarks for this day?")){st={};save();upd()}};
+upd();
+})();
+</script>
+
+</body>
+</html>
